@@ -156,6 +156,10 @@ fi
 mkdir -p "/home/steam/server/barotrauma/Daedalic Entertainment GmbH/Barotrauma/WorkshopMods"
 chown -R steam:steam "/home/steam/server/barotrauma/Daedalic Entertainment GmbH"
 
+# Права на config щоб steam міг писати в serversettings.xml
+chown -R steam:steam "${MOUNTPATH}/config"
+chmod -R 755 "${MOUNTPATH}/config"
+
 # Запускаємо від steam
 cd /home/steam/server/barotrauma
 echo "602960" > steam_appid.txt
