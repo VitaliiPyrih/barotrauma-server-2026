@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config language="English">
+    <contentpackages>
+        <corepackage path="Content/ContentPackages/Vanilla.xml" />
+        <regularpackages>
+            <package path="LocalMods/1769403760/filelist.xml" />
+            <package path="LocalMods/1946765892/filelist.xml" />
+            <package path="LocalMods/2764968387/filelist.xml" />
+            <package path="LocalMods/2389600483/filelist.xml" />
+            <package path="LocalMods/2095211492/filelist.xml" />
+            <package path="LocalMods/2390137099/filelist.xml" />
+        </regularpackages>
+    </contentpackages>
+</config>

@@ -1,0 +1,164 @@
+#!/bin/sh
+
+echo "\e[0;32m*****STARTING INSTALL/UPDATE*****\e[0m"
+
+mkdir -p /home/steam/server/barotrauma
+chown -R steam:steam /home/steam/server/barotrauma
+
+chown -R steam:steam /barotrauma/mods
+chown -R steam:steam /barotrauma/saves
+chown -R steam:steam /barotrauma/config
+
+# Завантажуємо з ретраями
+for i in 1 2 3 4 5; do
+    echo "=== Спроба $i ==="
+    su steam -c '/home/steam/steamcmd/steamcmd.sh \
+        +@ShutdownOnFailedCommand 1 \
+        +@NoPromptForPassword 1 \
+        +force_install_dir "/home/steam/server/barotrauma" \
+        +login anonymous \
+        +app_update 1026340 validate \
+        +quit' && break || sleep 5
+done
+
+if [ "${INSTALL_LUA}" = true ] ; then
+    if [ ! -f "/home/steam/server/barotrauma/Lua/LuaSetup.lua" ] ; then
+        echo "\e[0;32m*****INSTALLING SERVERSIDE LUA*****\e[0m"
+        wget -q -O /tmp/lua_patch.tar.gz https://github.com/evilfactory/LuaCsForBarotrauma/releases/download/latest/luacsforbarotrauma_patch_linux_server.tar.gz
+        tar -xzf /tmp/lua_patch.tar.gz -C /home/steam/server/barotrauma
+        rm /tmp/lua_patch.tar.gz
+    else
+        echo "\e[0;32m*****LUA ALREADY INSTALLED*****\e[0m"
+    fi
+fi
+
+echo "\e[0;32m*****INSTALL/UPDATE COMPLETE*****\e[0m"
+
+mkdir -p "${MOUNTPATH}/config"
+mkdir -p "${MOUNTPATH}/submarines"
+mkdir -p "${MOUNTPATH}/saves"
+mkdir -p "${MOUNTPATH}/mods"
+
+CLIENTPERM_TEMPLATE=/home/steam/server/clientpermissions_template.xml
+SERVERSETT_TEMPLATE=/home/steam/server/serversettings_template.xml
+CONFIG_PLAYER_TEMPLATE=/home/steam/server/config_player_template.xml
+
+SERVERSETTINGS=${GAMEPATH}/serversettings.xml
+PLAYERSETTINGS=${GAMEPATH}/config_player.xml
+CLIENTPERM=${GAMEPATH}/Data/clientpermissions.xml
+
+MNT_SERVERSETTINGS=${MOUNTPATH}/config/serversettings.xml
+MNT_PLAYERSETTINGS=${MOUNTPATH}/config/config_player.xml
+MNT_CLIENTPERM=${MOUNTPATH}/config/clientpermissions.xml
+
+# serversettings.xml
+if [ ! -f "${MNT_SERVERSETTINGS}" ] ; then
+    echo "\e[0;32m*****CREATING SERVERSETTINGS.XML:*****\e[0m"
+    cp "${SERVERSETT_TEMPLATE}" "${MNT_SERVERSETTINGS}"
+    [ -n "${SERVERNAME}" ]  && echo "SERVERNAME=${SERVERNAME}"    && sed -i "s/ServerName=.*/ServerName=\"${SERVERNAME}\"/"    "${MNT_SERVERSETTINGS}"
+    [ -n "${PASSWORD}" ]    && echo "PASSWORD=redacted"           && sed -i "s/password=.*/password=\"${PASSWORD}\"/"          "${MNT_SERVERSETTINGS}"
+    [ -n "${PUBLICITY}" ]   && echo "PUBLICITY=${PUBLICITY}"      && sed -i "s/IsPublic=.*/IsPublic=\"${PUBLICITY}\"/"         "${MNT_SERVERSETTINGS}"
+    [ -n "${PORT}" ]        && echo "PORT=${PORT}"                && sed -i "s/port=.*/port=\"${PORT}\"/"                      "${MNT_SERVERSETTINGS}"
+    [ -n "${QUERYPORT}" ]   && echo "QUERYPORT=${QUERYPORT}"      && sed -i "s/queryport=.*/queryport=\"${QUERYPORT}\"/"       "${MNT_SERVERSETTINGS}"
+    [ -n "${MAX_PLAYERS}" ] && echo "MAX_PLAYERS=${MAX_PLAYERS}"  && sed -i "s/maxplayers=.*/maxplayers=\"${MAX_PLAYERS}\"/"   "${MNT_SERVERSETTINGS}"
+fi
+
+# clientpermissions.xml
+if [ ! -f "${MNT_CLIENTPERM}" ] ; then
+    echo "\e[0;32m*****CREATING CLIENTPERMISSIONS.XML:*****\e[0m"
+    if [ -n "${OWNER_STEAMNAME}" ] && [ -n "${OWNER_STEAMID}" ] ; then
+        echo "OWNER_STEAMNAME=${OWNER_STEAMNAME}"
+        echo "OWNER_STEAMID=${OWNER_STEAMID}"
+        cp "${CLIENTPERM_TEMPLATE}" "${MNT_CLIENTPERM}"
+        sed -i "s/name=BARO_OWNER_STEAMNAME/name=\"${OWNER_STEAMNAME}\"/" "${MNT_CLIENTPERM}"
+        sed -i "s/accountid=BARO_OWNER_STEAMID/accountid=\"${OWNER_STEAMID}\"/" "${MNT_CLIENTPERM}"
+    else
+        cp "${CLIENTPERM}" "${MNT_CLIENTPERM}"
+    fi
+fi
+
+# config_player.xml
+if [ ! -f "${MNT_PLAYERSETTINGS}" ] ; then
+    echo "\e[0;32m*****CREATING CONFIG_PLAYER.XML:*****\e[0m"
+    cp "${CONFIG_PLAYER_TEMPLATE}" "${MNT_PLAYERSETTINGS}"
+    [ -n "${LANGUAGE}" ] && sed -i "s/language=\".*\"/language=\"${LANGUAGE}\"/" "${MNT_PLAYERSETTINGS}"
+fi
+
+# Symlinks
+rm -f "${SERVERSETTINGS}" "${CLIENTPERM}" "${PLAYERSETTINGS}"
+ln -sf "${MNT_SERVERSETTINGS}" "${SERVERSETTINGS}"
+ln -sf "${MNT_PLAYERSETTINGS}" "${PLAYERSETTINGS}"
+ln -sf "${MNT_CLIENTPERM}"     "${CLIENTPERM}"
+
+# Submarines / saves / mods
+mkdir -p "${GAMEPATH}/Submarines/Added"
+mkdir -p "${SAVEPATH}"
+mkdir -p "${MODPATH}"
+
+cp -nR "${GAMEPATH}/Submarines/Added/." "${MOUNTPATH}/submarines"
+cp -nR "${SAVEPATH}/."                  "${MOUNTPATH}/saves"
+cp -nR "${MODPATH}/."                   "${MOUNTPATH}/mods"
+
+rm -rf "${GAMEPATH}/Submarines/Added" "${SAVEPATH}" "${MODPATH}"
+
+ln -sf "${MOUNTPATH}/submarines" "${GAMEPATH}/Submarines/Added"
+ln -sf "${MOUNTPATH}/saves"      "${SAVEPATH}"
+ln -sf "${MOUNTPATH}/mods"       "${MODPATH}"
+
+# Завантажуємо моди — ПІСЛЯ symlinks щоб перевірка працювала правильно
+MODS_LIST=/home/steam/server/mods.txt
+
+if [ -f "${MODS_LIST}" ] ; then
+    echo "\e[0;32m*****DOWNLOADING MODS*****\e[0m"
+
+    STEAM_CMD=""
+    while IFS= read -r line; do
+        line=$(echo "$line" | tr -d '\r' | xargs)
+        case "$line" in
+            '#'*|'') continue ;;
+        esac
+        case "$line" in
+            *[!0-9]*) echo "Skipping invalid ID: $line"; continue ;;
+        esac
+        # Пропускаємо якщо мод вже є
+        if [ -d "${MODPATH}/${line}" ] ; then
+            echo "Mod already installed: $line"
+            continue
+        fi
+        echo "Adding mod: $line"
+        STEAM_CMD="${STEAM_CMD} +workshop_download_item 602960 ${line}"
+    done < "${MODS_LIST}"
+
+    if [ -n "${STEAM_CMD}" ] ; then
+        su steam -c "/home/steam/steamcmd/steamcmd.sh \
+            +login anonymous \
+            ${STEAM_CMD} \
+            +quit"
+    fi
+
+    # Копіюємо завантажені моди в LocalMods
+    WORKSHOP_PATH="/home/steam/Steam/steamapps/workshop/content/602960"
+
+    if [ -d "${WORKSHOP_PATH}" ] ; then
+        for mod_dir in "${WORKSHOP_PATH}"/*/; do
+            mod_id=$(basename "$mod_dir")
+            if [ ! -d "${MODPATH}/${mod_id}" ] ; then
+                echo "Installing mod: $mod_id"
+                cp -nR "$mod_dir" "${MODPATH}/${mod_id}/"
+            else
+                echo "Mod already installed: $mod_id"
+            fi
+        done
+    fi
+fi
+
+# Створюємо папку WorkshopMods щоб сервер не крашився
+mkdir -p "/home/steam/server/barotrauma/Daedalic Entertainment GmbH/Barotrauma/WorkshopMods"
+chown -R steam:steam "/home/steam/server/barotrauma/Daedalic Entertainment GmbH"
+
+# Запускаємо від steam
+cd /home/steam/server/barotrauma
+echo "602960" > steam_appid.txt
+chown steam:steam steam_appid.txt
+
+exec su steam -c "/home/steam/server/barotrauma/DedicatedServer"
