@@ -10,6 +10,7 @@ services:
         - .env
       volumes:
          - ./barotrauma:/barotrauma/
+         - ./game:/home/steam/server/barotrauma
          - ./scripts/mods.txt:/home/steam/server/mods.txt
 
       

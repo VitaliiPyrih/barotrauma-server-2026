@@ -3,16 +3,22 @@
 echo "\e[0;32m*****STARTING INSTALL/UPDATE*****\e[0m"
 
 # ---------------------------------------------------------------
-# UPDATE_ON_START=false -> не оновлюємо гру і моди (швидкий старт).
-# Якщо гри в контейнері ще немає (свіжий контейнер), оновлення
-# виконується в будь-якому разі.
+# UPDATE_ON_START=true  -> оновлюємо гру і моди через SteamCMD
+# UPDATE_ON_START=false -> нічого не качаємо, лише запускаємо сервер
+# (гра має вже лежати в томі ./game, див. docker-compose.yml)
 # ---------------------------------------------------------------
+UPDATE_ON_START="${UPDATE_ON_START:-true}"
 GAME_BIN="/home/steam/server/barotrauma/DedicatedServer"
 
-SKIP_UPDATE=false
-if [ "${UPDATE_ON_START}" = "false" ] && [ -x "${GAME_BIN}" ] ; then
+if [ "${UPDATE_ON_START}" = "true" ] ; then
+    SKIP_UPDATE=false
+else
     SKIP_UPDATE=true
     echo "\e[0;33m*****UPDATE SKIPPED (UPDATE_ON_START=false)*****\e[0m"
+    if [ ! -x "${GAME_BIN}" ] ; then
+        echo "ERROR: гри немає в /home/steam/server/barotrauma. Запусти один раз з UPDATE_ON_START=true."
+        exit 1
+    fi
 fi
 
 # Спочатку створюємо папки, потім виставляємо права
