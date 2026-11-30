@@ -2,26 +2,49 @@
 
 echo "\e[0;32m*****STARTING INSTALL/UPDATE*****\e[0m"
 
+# ---------------------------------------------------------------
+# UPDATE_ON_START=false -> не оновлюємо гру і моди (швидкий старт).
+# Якщо гри в контейнері ще немає (свіжий контейнер), оновлення
+# виконується в будь-якому разі.
+# ---------------------------------------------------------------
+GAME_BIN="/home/steam/server/barotrauma/DedicatedServer"
+
+SKIP_UPDATE=false
+if [ "${UPDATE_ON_START}" = "false" ] && [ -x "${GAME_BIN}" ] ; then
+    SKIP_UPDATE=true
+    echo "\e[0;33m*****UPDATE SKIPPED (UPDATE_ON_START=false)*****\e[0m"
+fi
+
+# Спочатку створюємо папки, потім виставляємо права
+# (інакше на чистому старті вони створюються від root)
 mkdir -p /home/steam/server/barotrauma
-chown -R steam:steam /home/steam/server/barotrauma
+mkdir -p /barotrauma/mods
+mkdir -p /barotrauma/saves
+mkdir -p /barotrauma/config
+mkdir -p /barotrauma/submarines
 
 chown -R steam:steam /barotrauma/mods
 chown -R steam:steam /barotrauma/saves
 chown -R steam:steam /barotrauma/config
+chown -R steam:steam /barotrauma/submarines
 
-# Завантажуємо з ретраями
-for i in 1 2 3 4 5; do
-    echo "=== Спроба $i ==="
-    su steam -c '/home/steam/steamcmd/steamcmd.sh \
-        +@ShutdownOnFailedCommand 1 \
-        +@NoPromptForPassword 1 \
-        +force_install_dir "/home/steam/server/barotrauma" \
-        +login anonymous \
-        +app_update 1026340 validate \
-        +quit' && break || sleep 5
-done
+if [ "${SKIP_UPDATE}" = false ] ; then
+    chown -R steam:steam /home/steam/server/barotrauma
 
-echo "\e[0;32m*****INSTALL/UPDATE COMPLETE*****\e[0m"
+    # Завантажуємо з ретраями
+    for i in 1 2 3 4 5; do
+        echo "=== Спроба $i ==="
+        su steam -c '/home/steam/steamcmd/steamcmd.sh \
+            +@ShutdownOnFailedCommand 1 \
+            +@NoPromptForPassword 1 \
+            +force_install_dir "/home/steam/server/barotrauma" \
+            +login anonymous \
+            +app_update 1026340 validate \
+            +quit' && break || sleep 5
+    done
+
+    echo "\e[0;32m*****INSTALL/UPDATE COMPLETE*****\e[0m"
+fi
 
 mkdir -p "${MOUNTPATH}/config"
 mkdir -p "${MOUNTPATH}/submarines"
@@ -84,9 +107,10 @@ mkdir -p "${GAMEPATH}/Submarines/Added"
 mkdir -p "${SAVEPATH}"
 mkdir -p "${MODPATH}"
 
-cp -nR "${GAMEPATH}/Submarines/Added/." "${MOUNTPATH}/submarines"
-cp -nR "${SAVEPATH}/."                  "${MOUNTPATH}/saves"
-cp -nR "${MODPATH}/."                   "${MOUNTPATH}/mods"
+# Копіюємо лише якщо це ще не symlink (при перезапуску контейнера вони вже symlink)
+[ ! -L "${GAMEPATH}/Submarines/Added" ] && cp -nR "${GAMEPATH}/Submarines/Added/." "${MOUNTPATH}/submarines"
+[ ! -L "${SAVEPATH}" ]                  && cp -nR "${SAVEPATH}/."                  "${MOUNTPATH}/saves"
+[ ! -L "${MODPATH}" ]                   && cp -nR "${MODPATH}/."                   "${MOUNTPATH}/mods"
 
 rm -rf "${GAMEPATH}/Submarines/Added" "${SAVEPATH}" "${MODPATH}"
 
@@ -94,10 +118,10 @@ ln -sf "${MOUNTPATH}/submarines" "${GAMEPATH}/Submarines/Added"
 ln -sf "${MOUNTPATH}/saves"      "${SAVEPATH}"
 ln -sf "${MOUNTPATH}/mods"       "${MODPATH}"
 
-# Завантажуємо моди — ПІСЛЯ symlinks щоб перевірка працювала правильно
+# Завантажуємо моди (пропускається при UPDATE_ON_START=false)
 MODS_LIST=/home/steam/server/mods.txt
 
-if [ -f "${MODS_LIST}" ] ; then
+if [ "${SKIP_UPDATE}" = false ] && [ -f "${MODS_LIST}" ] ; then
     echo "\e[0;32m*****DOWNLOADING MODS*****\e[0m"
 
     STEAM_CMD=""
@@ -137,8 +161,8 @@ fi
 mkdir -p "/home/steam/server/barotrauma/Daedalic Entertainment GmbH/Barotrauma/WorkshopMods"
 chown -R steam:steam "/home/steam/server/barotrauma/Daedalic Entertainment GmbH"
 
-# Права на config щоб steam міг писати в serversettings.xml
-chown -R steam:steam "${MOUNTPATH}/config"
+# Права, щоб steam міг писати збереження, моди, субмарини і конфіги
+chown -R steam:steam "${MOUNTPATH}/config" "${MOUNTPATH}/saves" "${MOUNTPATH}/mods" "${MOUNTPATH}/submarines"
 chmod -R 755 "${MOUNTPATH}/config"
 
 # Запускаємо від steam
