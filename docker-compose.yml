@@ -9,7 +9,7 @@ services:
       env_file:
         - .env
       volumes:
-         - ./barotrauma-test-folder:/barotrauma/
+         - ./barotrauma:/barotrauma/
          - ./scripts/mods.txt:/home/steam/server/mods.txt
 
       

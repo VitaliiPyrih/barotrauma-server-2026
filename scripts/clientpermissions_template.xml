@@ -4,322 +4,170 @@
             name=BARO_OWNER_STEAMNAME
             accountid=BARO_OWNER_STEAMID
             permissions="All">
-        <command
-                name="ragdoll"/>
-        <command
-                name="setsalary"/>
-        <command
-                name="seed"/>
-        <command
-                name="dumpids"/>
-        <command
-                name="ban"/>
-        <command
-                name="servername"/>
-        <command
-                name="exit"/>
-        <command
-                name="campaigndestination"/>
-        <command
-                name="servermsg"/>
-        <command
-                name="enableenemyai"/>
-        <command
-                name="revokecommandperm"/>
-        <command
-                name="followsub"/>
-        <command
-                name="debugwiring"/>
-        <command
-                name="setkarma"/>
-        <command
-                name="difficulty"/>
-        <command
-                name="toggleupperhud"/>
-        <command
-                name="setskill"/>
-        <command
-                name="kickid"/>
-        <command
-                name="listsuitabletreatments"/>
-        <command
-                name="fire"/>
-        <command
-                name="fixitems"/>
-        <command
-                name="ballastflora"/>
-        <command
-                name="loslightingfreecam"/>
-        <command
-                name="disableenemyai"/>
-        <command
-                name="setreputation"/>
-        <command
-                name="sendchatmessage"/>
-        <command
-                name="verboselogging"/>
-        <command
-                name="setcampaignmetadata"/>
-        <command
-                name="traitorlist"/>
-        <command
-                name="showkarma"/>
-        <command
-                name="lua"/>
-        <command
-                name="killdisconnectedtimer"/>
-        <command
-                name="resetkarma"/>
-        <command
-                name="devmode"/>
-        <command
-                name="netstats"/>
-        <command
-                name="monstersignoreplayer"/>
-        <command
-                name="triggertraitorevent"/>
-        <command
-                name="ambientlight"/>
-        <command
-                name="restart"/>
-        <command
-                name="give"/>
-        <command
-                name="togglevoicechatfilters"/>
-        <command
-                name="givecommandperm"/>
-        <command
-                name="unlockmission"/>
-        <command
-                name="campaigninfo"/>
-        <command
-                name="revokeperm"/>
-        <command
-                name="debugai"/>
-        <command
-                name="locky"/>
-        <command
-                name="debugdrawlocalization"/>
-        <command
-                name="enablecrewai"/>
-        <command
-                name="disablecrewai"/>
-        <command
-                name="items"/>
-        <command
-                name="showmonsters"/>
-        <command
-                name="spawnitem"/>
-        <command
-                name="autoitemplacerdebug"/>
-        <command
-                name="showseed"/>
-        <command
-                name="setclientcharacter"/>
-        <command
-                name="giveaffliction"/>
-        <command
-                name="dumptofile"/>
-        <command
-                name="revive"/>
-        <command
-                name="teleportsub"/>
-        <command
-                name="giveperm"/>
-        <command
-                name="kill"/>
-        <command
-                name="spawnnpc"/>
-        <command
-                name="heal"/>
-        <command
-                name="tags"/>
-        <command
-                name="autorestartinterval"/>
-        <command
-                name="autorestarttimer"/>
-        <command
-                name="clientlist"/>
-        <command
-                name="setlocationreputation"/>
-        <command
-                name="setdifficulty"/>
-        <command
-                name="botcount"/>
-        <command
-                name="despawnnow"/>
-        <command
-                name="sub"/>
-        <command
-                name="teleportcharacter"/>
-        <command
-                name="los"/>
-        <command
-                name="say"/>
-        <command
-                name="godmode_mainsub"/>
-        <command
-                name="listlocations"/>
-        <command
-                name="togglecampaignteleport"/>
-        <command
-                name="install_cl_lua"/>
-        <command
-                name="entitydata"/>
-        <command
-                name="killmonsters"/>
-        <command
-                name="debugdraw"/>
-        <command
-                name="simulatedloss"/>
-        <command
-                name="giverank"/>
-        <command
-                name="giveexperience"/>
-        <command
-                name="gamemode"/>
-        <command
-                name="unlocktalents"/>
-        <command
-                name="money"/>
-        <command
-                name="itemassemblies"/>
-        <command
-                name="togglekarmatestmode"/>
-        <command
-                name="explosion"/>
-        <command
-                name="endgame"/>
-        <command
-                name="autorestart"/>
-        <command
-                name="simulatedduplicateschance"/>
-        <command
-                name="toggleluadebug"/>
-        <command
-                name="toggleitemhighlights"/>
-        <command
-                name="banid"/>
-        <command
-                name="toggleaitargets"/>
-        <command
-                name="oxygen"/>
-        <command
-                name="showperm"/>
-        <command
-                name="togglehud"/>
-        <command
-                name="mute"/>
-        <command
-                name="freeze"/>
-        <command
-                name="debugevent"/>
-        <command
-                name="eventmanager"/>
-        <command
-                name="unbanaddress"/>
-        <command
-                name="readycheck"/>
-        <command
-                name="hidemonsters"/>
-        <command
-                name="givetalent"/>
-        <command
-                name="lock"/>
-        <command
-                name="skipeventcooldown"/>
-        <command
-                name="debugdrawlos"/>
-        <command
-                name="showreputation"/>
-        <command
-                name="msg"/>
-        <command
-                name="triggerevent"/>
-        <command
-                name="reloadlua"/>
-        <command
-                name="banaddress"/>
-        <command
-                name="kick"/>
-        <command
-                name="lighting"/>
-        <command
-                name="godmode"/>
-        <command
-                name="mission"/>
-        <command
-                name="freecamera"/>
-        <command
-                name="startgame"/>
-        <command
-                name="debugjobassignment"/>
-        <command
-                name="maxupgrades"/>
-        <command
-                name="help"/>
-        <command
-                name="spawn"/>
-        <command
-                name="lockx"/>
-        <command
-                name="togglecharacternames"/>
-        <command
-                name="startitems"/>
-        <command
-                name="monstertargetingrestrictions"/>
-        <command
-                name="healme"/>
-        <command
-                name="botspawnmode"/>
-        <command
-                name="setmaxplayers"/>
-        <command
-                name="findentityids"/>
-        <command
-                name="randomizeseed"/>
-        <command
-                name="killall"/>
-        <command
-                name="startwhenclientsready"/>
-        <command
-                name="calculatehashes"/>
-        <command
-                name="control"/>
-        <command
-                name="monstersignoresub"/>
-        <command
-                name="listcoroutines"/>
-        <command
-                name="togglekarma"/>
-        <command
-                name="unmute"/>
-        <command
-                name="setpassword"/>
-        <command
-                name="showmoney"/>
-        <command
-                name="enablecheats"/>
-        <command
-                name="listtasks"/>
-        <command
-                name="unban"/>
-        <command
-                name="growthdelay"/>
-        <command
-                name="fixhulls"/>
-        <command
-                name="monstersrestoretargets"/>
-        <command
-                name="power"/>
-        <command
-                name="shuttle"/>
-        <command
-                name="simulatedlatency"/>
-        <command
-                name="respawnnow"/>
-        <command
-                name="water"/>
+        <command name="fastforwardmap"/>
+        <command name="mission"/>
+        <command name="growfaster"/>
+        <command name="enableenemyai"/>
+        <command name="toggleaitargets"/>
+        <command name="debugdraw"/>
+        <command name="monstersignoreplayer"/>
+        <command name="restart"/>
+        <command name="endgame"/>
+        <command name="readycheck"/>
+        <command name="disableenemyai"/>
+        <command name="ballastflora"/>
+        <command name="spawnnpc"/>
+        <command name="triggerevent"/>
+        <command name="listlocations"/>
+        <command name="healme"/>
+        <command name="togglekarma"/>
+        <command name="randomizeseed"/>
+        <command name="say"/>
+        <command name="makenugget"/>
+        <command name="revokecommandperm"/>
+        <command name="tags"/>
+        <command name="togglevoicechatfilters"/>
+        <command name="dumpids"/>
+        <command name="unmute"/>
+        <command name="kill"/>
+        <command name="godmode_mainsub"/>
+        <command name="growthdelay"/>
+        <command name="los"/>
+        <command name="setreputation"/>
+        <command name="loslightingfreecam"/>
+        <command name="give"/>
+        <command name="giveaffliction"/>
+        <command name="freeze"/>
+        <command name="lock"/>
+        <command name="skipeventcooldown"/>
+        <command name="resetkarma"/>
+        <command name="campaigndestination"/>
+        <command name="msg"/>
+        <command name="togglekarmatestmode"/>
+        <command name="servername"/>
+        <command name="exit"/>
+        <command name="fixitems"/>
+        <command name="lighting"/>
+        <command name="giveperm"/>
+        <command name="botspawnmode"/>
+        <command name="kick"/>
+        <command name="banid"/>
+        <command name="ambientlight"/>
+        <command name="fastforward"/>
+        <command name="kickid"/>
+        <command name="help"/>
+        <command name="simulatedlatency"/>
+        <command name="showreputation"/>
+        <command name="giverank"/>
+        <command name="givetalent"/>
+        <command name="calculatehashes"/>
+        <command name="power"/>
+        <command name="setplanthealthvisible"/>
+        <command name="debugai"/>
+        <command name="water"/>
+        <command name="togglehud"/>
+        <command name="entitydata"/>
+        <command name="unlocktalents"/>
+        <command name="unbanaddress"/>
+        <command name="togglecharacternames"/>
+        <command name="autorestart"/>
+        <command name="listsuitabletreatments"/>
+        <command name="autoitemplacerdebug"/>
+        <command name="campaigninfo"/>
+        <command name="simulatedloss"/>
+        <command name="giveexperience"/>
+        <command name="toggleitemhighlights"/>
+        <command name="autorestarttimer"/>
+        <command name="maxupgrades"/>
+        <command name="setdifficulty"/>
+        <command name="showseed"/>
+        <command name="showunloadingplugins"/>
+        <command name="unlockmission"/>
+        <command name="botcount"/>
+        <command name="debugdrawlocalization"/>
+        <command name="ragdoll"/>
+        <command name="itemassemblies"/>
+        <command name="monstersrestoretargets"/>
+        <command name="shuttle"/>
+        <command name="setskill"/>
+        <command name="followsub"/>
+        <command name="debugevent"/>
+        <command name="netstats"/>
+        <command name="traitorlist"/>
+        <command name="explosion"/>
+        <command name="spawnitem"/>
+        <command name="freecamera"/>
+        <command name="seed"/>
+        <command name="sendchatmessage"/>
+        <command name="enablecrewai"/>
+        <command name="toggleupperhud"/>
+        <command name="setcampaignmetadata"/>
+        <command name="disablecrewai"/>
+        <command name="setlocationreputation"/>
+        <command name="fire"/>
+        <command name="findentityids"/>
+        <command name="unban"/>
+        <command name="killdisconnectedtimer"/>
+        <command name="debugdrawlos"/>
+        <command name="debugwiring"/>
+        <command name="gamemode"/>
+        <command name="setpassword"/>
+        <command name="givecommandperm"/>
+        <command name="money"/>
+        <command name="showmonsters"/>
+        <command name="killmonsters"/>
+        <command name="heal"/>
+        <command name="simulatedduplicateschance"/>
+        <command name="devmode"/>
+        <command name="gameversion"/>
+        <command name="startitems"/>
+        <command name="setmaxplayers"/>
+        <command name="monstertargetingrestrictions"/>
+        <command name="severlimb"/>
+        <command name="teleportsub"/>
+        <command name="lockx"/>
+        <command name="ban"/>
+        <command name="enablecheats"/>
+        <command name="startgame"/>
+        <command name="respawnnow"/>
+        <command name="oxygen"/>
+        <command name="sub"/>
+        <command name="godmode"/>
+        <command name="verboselogging"/>
+        <command name="startwhenclientsready"/>
+        <command name="triggertraitorevent"/>
+        <command name="spawn"/>
+        <command name="teleportcharacter"/>
+        <command name="clientlist"/>
+        <command name="listcoroutines"/>
+        <command name="autorestartinterval"/>
+        <command name="eventmanager"/>
+        <command name="killall"/>
+        <command name="setclientcharacter"/>
+        <command name="mute"/>
+        <command name="cleanhulls"/>
+        <command name="revokeperm"/>
+        <command name="difficulty"/>
+        <command name="getcampaignmetadata"/>
+        <command name="revive"/>
+        <command name="banaddress"/>
+        <command name="control"/>
+        <command name="togglecampaignteleport"/>
+        <command name="despawnnow"/>
+        <command name="setsalary"/>
+        <command name="showperm"/>
+        <command name="dumptofile"/>
+        <command name="monstersignoresub"/>
+        <command name="fixhulls"/>
+        <command name="locky"/>
+        <command name="debugjobassignment"/>
+        <command name="setkarma"/>
+        <command name="hidemonsters"/>
+        <command name="showmoney"/>
+        <command name="listtasks"/>
+        <command name="showkarma"/>
+        <command name="servermsg"/>
+        <command name="items"/>
     </Client>
 </ClientPermissions>
 

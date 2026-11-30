@@ -21,17 +21,6 @@ for i in 1 2 3 4 5; do
         +quit' && break || sleep 5
 done
 
-if [ "${INSTALL_LUA}" = true ] ; then
-    if [ ! -f "/home/steam/server/barotrauma/Lua/LuaSetup.lua" ] ; then
-        echo "\e[0;32m*****INSTALLING SERVERSIDE LUA*****\e[0m"
-        wget -q -O /tmp/lua_patch.tar.gz https://github.com/evilfactory/LuaCsForBarotrauma/releases/download/latest/luacsforbarotrauma_patch_linux_server.tar.gz
-        tar -xzf /tmp/lua_patch.tar.gz -C /home/steam/server/barotrauma
-        rm /tmp/lua_patch.tar.gz
-    else
-        echo "\e[0;32m*****LUA ALREADY INSTALLED*****\e[0m"
-    fi
-fi
-
 echo "\e[0;32m*****INSTALL/UPDATE COMPLETE*****\e[0m"
 
 mkdir -p "${MOUNTPATH}/config"
@@ -120,11 +109,6 @@ if [ -f "${MODS_LIST}" ] ; then
         case "$line" in
             *[!0-9]*) echo "Skipping invalid ID: $line"; continue ;;
         esac
-        # Пропускаємо якщо мод вже є
-        if [ -d "${MODPATH}/${line}" ] ; then
-            echo "Mod already installed: $line"
-            continue
-        fi
         echo "Adding mod: $line"
         STEAM_CMD="${STEAM_CMD} +workshop_download_item 602960 ${line}"
     done < "${MODS_LIST}"
@@ -136,18 +120,15 @@ if [ -f "${MODS_LIST}" ] ; then
             +quit"
     fi
 
-    # Копіюємо завантажені моди в LocalMods
     WORKSHOP_PATH="/home/steam/Steam/steamapps/workshop/content/602960"
 
     if [ -d "${WORKSHOP_PATH}" ] ; then
         for mod_dir in "${WORKSHOP_PATH}"/*/; do
             mod_id=$(basename "$mod_dir")
-            if [ ! -d "${MODPATH}/${mod_id}" ] ; then
-                echo "Installing mod: $mod_id"
-                cp -nR "$mod_dir" "${MODPATH}/${mod_id}/"
-            else
-                echo "Mod already installed: $mod_id"
-            fi
+            echo "Installing mod: $mod_id"
+            rm -rf "${MODPATH}/${mod_id}"
+            mkdir -p "${MODPATH}/${mod_id}"
+            cp -R "${mod_dir}." "${MODPATH}/${mod_id}/"
         done
     fi
 fi
