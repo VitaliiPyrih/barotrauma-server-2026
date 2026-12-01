@@ -69,16 +69,25 @@ MNT_SERVERSETTINGS=${MOUNTPATH}/config/serversettings.xml
 MNT_PLAYERSETTINGS=${MOUNTPATH}/config/config_player.xml
 MNT_CLIENTPERM=${MOUNTPATH}/config/clientpermissions.xml
 
+# set_attr ІМ'Я ЗНАЧЕННЯ — змінює атрибут, якщо значення не порожнє
+set_attr() {
+    [ -n "$2" ] || return 0
+    val=$(printf '%s' "$2" | sed -e 's/&/\&amp;/g' -e 's/"/\&quot;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/[\\&#]/\\&/g')
+    sed -E -i "s#\b$1=(\"[^\"]*\"|[^[:space:]/>]*)#$1=\"${val}\"#" "${MNT_SERVERSETTINGS}"
+}
+
 # serversettings.xml
 if [ ! -f "${MNT_SERVERSETTINGS}" ] ; then
     echo "\e[0;32m*****CREATING SERVERSETTINGS.XML:*****\e[0m"
     cp "${SERVERSETT_TEMPLATE}" "${MNT_SERVERSETTINGS}"
-    [ -n "${SERVERNAME}" ]  && echo "SERVERNAME=${SERVERNAME}"    && sed -i "s/ServerName=.*/ServerName=\"${SERVERNAME}\"/"    "${MNT_SERVERSETTINGS}"
-    [ -n "${PASSWORD}" ]    && echo "PASSWORD=redacted"           && sed -i "s/password=.*/password=\"${PASSWORD}\"/"          "${MNT_SERVERSETTINGS}"
-    [ -n "${PUBLICITY}" ]   && echo "PUBLICITY=${PUBLICITY}"      && sed -i "s/IsPublic=.*/IsPublic=\"${PUBLICITY}\"/"         "${MNT_SERVERSETTINGS}"
-    [ -n "${PORT}" ]        && echo "PORT=${PORT}"                && sed -i "s/port=.*/port=\"${PORT}\"/"                      "${MNT_SERVERSETTINGS}"
-    [ -n "${QUERYPORT}" ]   && echo "QUERYPORT=${QUERYPORT}"      && sed -i "s/queryport=.*/queryport=\"${QUERYPORT}\"/"       "${MNT_SERVERSETTINGS}"
-    [ -n "${MAX_PLAYERS}" ] && echo "MAX_PLAYERS=${MAX_PLAYERS}"  && sed -i "s/maxplayers=.*/maxplayers=\"${MAX_PLAYERS}\"/"   "${MNT_SERVERSETTINGS}"
+
+    set_attr ServerName        "${SERVERNAME}"
+    set_attr password          "${PASSWORD}"
+    set_attr IsPublic          "${PUBLICITY}"
+    set_attr port              "${PORT}"
+    set_attr queryport         "${QUERYPORT}"
+    set_attr maxplayers        "${MAX_PLAYERS}"
+    set_attr ServerMessageText "${SERVERMESSAGE}"
 fi
 
 # clientpermissions.xml
